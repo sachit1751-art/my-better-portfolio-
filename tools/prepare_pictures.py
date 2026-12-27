@@ -98,10 +98,10 @@ def add(key, paint, line):
 
 
 p, l = portrait("portrait-hero.webp", (150, 90, 1500, 1330), 1200, 5)
-add("ravi", p, l)
+add("portrait", p, l)
 _, l = portrait("portrait-front.webp", (0, 0, 1200, 1260), 1000, 4)
 add("front", None, l)
-for n in ["self-building", "anthesis", "silicon-atlas", "pomelo", "orion-arena", "vending-machine"]:
+for n in ["audify", "sky-roms", "pk-road", "termux-ultimate", "zns-nexus", "3d-portfolio"]:
     im = np.asarray(Image.open(MEDIA / f"{n}.jpg").convert("RGB").resize((1120, 700), Image.LANCZOS))
     add(n, oil(im, 2), pencil(im, sigma=1.0, tone=.12))
 

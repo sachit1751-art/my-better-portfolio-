@@ -1,13 +1,11 @@
 /* =====================================================================
    Everything you'd edit lives here: words, links, projects, colours.
    ===================================================================== */
-const short = id => `https://www.youtube.com/shorts/${id}`;
-
 window.SITE = {
-  youtube: 'https://www.youtube.com/@Ravi_Paribrajak',
-  instagram: 'https://www.instagram.com/ravi_paribrajakk/',
-  github: 'https://github.com/Ravi-paribrajak',
-  lastPortfolio: short('o8c0Uh1O-1A'),
+  github: 'https://github.com/sachit1751-art',
+  linkedin: 'https://www.linkedin.com/in/sachit1751',
+  email: 'mailto:sachit1751@gmail.com',
+  portfolio3d: 'https://sachin-portfoli.vercel.app/',
   brushes: 12,            // how many work on the page (the sunset calls in more)
   swarm: 42,              // how many extra arrive for the sunset
 };
@@ -21,33 +19,33 @@ window.PAINT = {
   white: '#FBFBF7', graphite: '#3A3A42',
 };
 
-/* id must match a picture made by tools/prepare_pictures.py and a video in media/ */
+/* id must match a picture made by tools/prepare_pictures.py (and optional media/<id>.mp4 if video: true) */
 window.WORK = [
-  { id: 'self-building', title: 'Self-Building Portfolio', url: short('o8c0Uh1O-1A'), note: '790K views',
-    text: 'A crew of cursors flies in, argues about colours and builds my portfolio while you watch.' },
-  { id: 'anthesis', title: 'Anthesis', url: 'https://www.youtube.com/@Ravi_Paribrajak',
-    text: 'A flower shop where every petal is drawn live and blooms open as you scroll.' },
-  { id: 'silicon-atlas', title: 'Silicon Atlas', url: short('PgHQjB3TPHM'),
-    text: 'One unbroken zoom from a data-centre aisle down to a single silicon atom.' },
-  { id: 'pomelo', title: 'Pomelo', url: short('kUSQ7fRUoAI'),
-    text: 'A supermarket you walk through. Scroll to push the cart, then pay at self-checkout.' },
-  { id: 'orion-arena', title: 'Orion Arena', url: short('wwgPPDuKDGU'), note: '14,000 seats',
-    text: 'Pick a seat in 3D and the camera drops you into it, so you see your view before you buy.' },
-  { id: 'vending-machine', title: 'Vending Machine', url: 'https://www.youtube.com/@Ravi_Paribrajak',
-    text: 'Drop in a coin, punch in a code and my projects fall out as snacks.' },
+  { id: 'audify', title: 'Audify', url: 'https://github.com/sachit1751-art/Audify', note: 'Kotlin · Compose',
+    text: 'Open-source music player for Android, Android TV, Wear OS, and Windows desktop with playback, playlists, lyrics, and customizable controls.' },
+  { id: 'sky-roms', title: 'SKY ROMs', url: 'https://sky-roms.vercel.app', note: 'React · Supabase',
+    text: 'Android custom ROM discovery and community platform with device resources, ROM listings, community features, and admin tools.' },
+  { id: 'pk-road', title: 'PK Road App', url: 'https://github.com/sachit1751-art', note: 'TypeScript · SQL',
+    text: 'Community management platform for Panchkuian Road Railway Colony covering announcements, resident chat, facilities, and issue reporting.' },
+  { id: 'termux-ultimate', title: 'Termux Ultimate', url: 'https://github.com/sachit1751-art/Termux-ultimate', note: 'Shell · Python',
+    text: 'One-command setup for an Android terminal dev environment with shell customization, Python, Node.js, Rust, Go, and local AI utilities.' },
+  { id: 'zns-nexus', title: 'ZNS Nexus', url: 'https://zns-nexus.vercel.app', note: 'Web · UI',
+    text: 'Creative digital agency website designed with bold editorial typography, responsive layouts, and clean showcase sections.' },
+  { id: '3d-portfolio', title: '3D Portfolio', url: 'https://sachin-portfoli.vercel.app/', note: 'Three.js · WebGL',
+    text: 'Interactive developer portfolio built with Three.js, WebGL, and physics-based interactions.' },
 ];
 
 window.APPS = [
-  { title: 'AirDrop for Android', text: 'Sends files between an Android phone and a Mac. 190K people watched it work.', url: short('8VufRtj8LUQ') },
-  { title: 'Pawtrol', text: 'A cat naps above your Dock and swats the tab shut when you scroll Reels.', url: short('nwAGyixhEfY') },
-  { title: 'Face ID for Mac', text: 'Look at your MacBook and it unlocks. The scan drops out of the notch.', url: short('MX5mSfaUOqk') },
-  { title: 'iDrop', text: 'Flick a photo off the edge of your iPhone and it lands on your Mac.', url: short('rUDblkN2fKw') },
+  { title: 'InnerTubeX', text: 'Lossless-capable Kotlin Multiplatform YouTube InnerTube client library built for Audify.', url: 'https://github.com/sachit1751-art/innertubex' },
+  { title: 'HAIRLINE', text: 'Minimalist typing-game arcade with Type Arcade and three-lane Typing Defense.', url: 'https://type-fg.sachit1751.workers.dev' },
+  { title: 'Osinct API Workspace', text: 'Authenticated API testing workspace for exploring and debugging REST endpoints.', url: 'https://github.com/sachit1751-art' },
+  { title: 'Nexus Leads', text: 'Lead management and outreach workflow web application.', url: 'https://github.com/sachit1751-art/sales-crm' },
 ];
 
 window.STORY = [
-  { year: '2021', title: 'Got my first laptop', text: 'I taught myself Python and web development on it.' },
-  { year: '2024', title: 'Started studying computer science', text: 'I wired my first Arduino circuits the same year.' },
-  { year: '2025', title: 'Started making videos', text: 'I launched this channel, then Aditya Invents.' },
-  { year: '2026', title: 'Went freelance', text: 'Web, AI and hardware projects for clients in three countries.' },
-  { year: 'Now', title: 'A new build nearly every week', text: 'I gave my first tech talk in October. The builds keep coming.' },
+  { year: 'Focus', title: 'Full-Stack & Android', text: 'Python, TypeScript, Kotlin, React, Next.js, Node.js, PostgreSQL, Supabase, and Jetpack Compose.' },
+  { year: 'AI', title: 'AI & Tooling', text: 'Claude & OpenAI APIs, prompt engineering, prompt caching, MCP, JSON-RPC, and automation workflows.' },
+  { year: 'School', title: 'CBSE · PCB + Psychology', text: 'Student developer in India. Expected Class 12 completion in 2028.' },
+  { year: 'Way', title: 'Learn by building', text: 'Keep software simple and maintainable. Design for usability, accessibility, and real utility.' },
+  { year: 'Now', title: 'Building things that work', text: 'Shipping practical projects across web, Android, and developer tooling.' },
 ];
