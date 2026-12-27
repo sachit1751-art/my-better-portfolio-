@@ -145,11 +145,11 @@ function play() {
   easel = { pg, ...f };
 }
 function hello() {
-  const el = $('#hello'), pg = pages.hello = new Paint.Painting(el, C.yellow), plan = sunsetPlan(pg.w, pg.h), keep = [...$$('.paint', el), ...$$('.wash', el)].map(e => at(pg, e)), size = n => Math.ceil(n / (innerWidth < 760 ? 14 : 11));
+  const el = $('#hello'), pg = pages.hello = new Paint.Painting(el, C.yellow), plan = sunsetPlan(pg.w, pg.h), keep = [...$$('.paint', el), ...$$('.wash', el)].map(e => at(pg, e)), size = n => Math.ceil(n / (innerWidth < 760 ? 18 : 14));
   const lay = (name, list, n, speed, needs) => split(list, n).map((p, i) => { const ys = p.map(q => q.pts[0][1]); return job(pg, `sunset-${name}${i}`, Math.min(...ys), Math.max(...ys) + 20, { needs, order: 0, x: pg.x + p[0].pts[0][0], swarm: true, steps: p.map(q => S.stroke(pg, q.pts, q.o, speed)) }); });
   // leave room for the words
   plan.top = plan.top.filter(q => !q.pts.some(([x, y]) => keep.some(b => x > b.x - 26 && x < b.x + b.w + 26 && y > b.y - 14 && y < b.y + b.h + 14)));
-  const under = lay('under', plan.base[0], size(plan.base[0].length * 6), 4200, []), base = lay('base', plan.base[1], size(plan.base[1].length * 6), 4200, under), mid = lay('mid', plan.mid, size(plan.mid.length), 2700, base), top = lay('top', plan.top, size(plan.top.length), 1100, mid);
+  const under = lay('under', plan.base[0], size(plan.base[0].length * 6), 4800, []), base = lay('base', plan.base[1], size(plan.base[1].length * 6), 4800, under), mid = lay('mid', plan.mid, size(plan.mid.length), 3200, base), top = lay('top', plan.top, size(plan.top.length), 1600, mid);
   const under2 = e => { const b = at(pg, e); return mid.filter(t => t.top - pg.y < b.y + b.h + 20 && t.bottom - pg.y > b.y - 20); };
   headings(pg, $$('.paint', el).map(h => ({ el: h, colors: [C.white, '#FFFFFF', '#FFE489'], needs: under2(h), order: 1, rule: '#FFFFFF' })));
   $$('.wash', el).forEach((w, i) => washes(pg, [w], C.yellow, { needs: under2(w), order: 1, tag: 'h' + i }));
@@ -249,7 +249,7 @@ let last = performance.now();
 function frame(t) {
   const dt = Math.min(.05, Math.max(.001, (t - last) / 1000)); last = t;
   drive(dt); Crew.update(dt); minePaint(dt);
-  if (!swarmed && !Crew.state.still && Crew.tasks.some(j => j.swarm && !j.done && j.top < scrollY + innerHeight * .9)) { swarmed = true; Crew.hire('brush', innerWidth < 760 ? 12 : SITE.swarm, { temp: true }); }
+  if (!swarmed && !Crew.state.still && Crew.tasks.some(j => j.swarm && !j.done && j.top < scrollY + innerHeight * .9)) { swarmed = true; Crew.hire('brush', innerWidth < 760 ? 3 : SITE.swarm, { temp: true }); }
   Paint.render(); const list = Crew.agents.filter(a => a.seen).map(a => ({ ...a, y: a.y - scrollY })); if (mine.on) list.push({ ...mine, y: mine.y - scrollY });
   list.sort((a, b) => a.y - b.y); Brushes.draw(list); Sound.update(Crew.state.activity, t / 1000); header(); requestAnimationFrame(frame);
 }

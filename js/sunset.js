@@ -45,14 +45,14 @@ window.sunsetPlan = (W, H) => {
   };
   const scatter = (gx, gy, f) => { const out = []; for (let y = gy * .3; y < H + gy * .5; y += gy) for (let x = -gx * .3; x < W + gx * .4; x += gx) out.push(f(x + (rnd() - .5) * gx * .8, y + (rnd() - .5) * gy * .8)); return out; };
   const k = Math.max(.62, Math.min(1.25, Math.sqrt(W * H) / 1140));
-  // block-in: every other row first, so two wet strokes never fight over the same spot
-  const base = [[], []]; for (let r = 0, y = 80 * k; y < H + 60 * k; r++, y += 62 * k) for (let x = -60 - rnd() * 260 * k; x < W; ) { const l = (330 + rnd() * 260) * k; base[r % 2].push(one(x, y + rnd() * 8, l + 80, 124 * k, { body: .5, dry: .02, level: true })); x += l; }
-  const mid = scatter(82 * k, 27 * k, (x, y) => one(x - 50 * k, y, (110 + rnd() * 60) * k, (25 + rnd() * 15) * k)).filter(q => q.pts.every(p => p[1] > 34 * k));
+  // block-in: wider passes so the sky and hills fill smoothly with fewer strokes
+  const base = [[], []]; for (let r = 0, y = 80 * k; y < H + 80 * k; r++, y += 88 * k) for (let x = -80 - rnd() * 240 * k; x < W; ) { const l = (380 + rnd() * 260) * k; base[r % 2].push(one(x, y + rnd() * 8, l + 90, 165 * k, { body: .5, dry: .02, level: true })); x += l; }
+  const mid = scatter(142 * k, 46 * k, (x, y) => one(x - 60 * k, y, (140 + rnd() * 60) * k, (38 + rnd() * 20) * k)).filter(q => q.pts.every(p => p[1] > 34 * k));
   const top = [];
-  for (let r = sun.r * .12; r < sun.r * 1.02; r += sun.r * .15) { const n = Math.max(3, Math.round(r / 11)); for (let i = 0; i < n; i++) { const a = i / n * 6.283 + r; top.push(one(sun.x + Math.cos(a) * r, sun.y + Math.sin(a) * r, r * 1.1 + 14, sun.r * .19, { body: 1.5, dry: .1 })); } }
-  for (let q = 0; q < 5; q++) { const r = sun.r * (1.22 + q * .27), n = Math.round(11 + q * 5); for (let i = 0; i < n; i++) { const a = i / n * 6.283 + q * .3, x = sun.x + Math.cos(a) * r, y = sun.y + Math.sin(a) * r; if (layer(x, y) < 0) top.push(one(x, y, r * .42, (13 - q) * k, { c: hex(['#FFB01F', '#FFC93A', '#FF8F2A', '#FFA85A', '#F8709A'][q]), body: 1.35, dry: .35 })); } }
+  for (let r = sun.r * .18; r < sun.r * 1.02; r += sun.r * .22) { const n = Math.max(3, Math.round(r / 15)); for (let i = 0; i < n; i++) { const a = i / n * 6.283 + r; top.push(one(sun.x + Math.cos(a) * r, sun.y + Math.sin(a) * r, r * 1.15 + 14, sun.r * .24, { body: 1.5, dry: .1 })); } }
+  for (let q = 0; q < 3; q++) { const r = sun.r * (1.26 + q * .36), n = Math.round(8 + q * 4); for (let i = 0; i < n; i++) { const a = i / n * 6.283 + q * .35, x = sun.x + Math.cos(a) * r, y = sun.y + Math.sin(a) * r; if (layer(x, y) < 0) top.push(one(x, y, r * .48, (15 - q * 2) * k, { c: hex(['#FFB01F', '#FF8F2A', '#F8709A'][q]), body: 1.3, dry: .32 })); } }
   // marigolds on the near hill
-  for (let i = 0; i < 130 * k * Math.min(1, W / 900); i++) { const x = rnd() * W, y = hills[2].y(x) + H * (.004 + rnd() * rnd() * .075), s = (8 + (y - hills[2].y(x)) / H * 230) * k; top.push({ pts: [[x, y], [x + s * .5, y - s * .35], [x + s, y + 1]], o: { width: s * .95, c: [hex(['#FFC20E', '#FF8A12', '#FFDE45', '#FF6A3C'][i % 4]), hex('#FFDE45'), hex('#FF8A12')], body: 1.6, dry: .1, rag: .3 } }); }
+  for (let i = 0; i < 60 * k * Math.min(1, W / 900); i++) { const x = rnd() * W, y = hills[2].y(x) + H * (.006 + rnd() * rnd() * .07), s = (10 + (y - hills[2].y(x)) / H * 220) * k; top.push({ pts: [[x, y], [x + s * .5, y - s * .35], [x + s, y + 1]], o: { width: s * .95, c: [hex(['#FFC20E', '#FF8A12', '#FFDE45', '#FF6A3C'][i % 4]), hex('#FFDE45'), hex('#FF8A12')], body: 1.5, dry: .1, rag: .3 } }); }
   const near = a => a.sort((p, q) => (Math.round(p.pts[0][1] / (H / 7)) - Math.round(q.pts[0][1] / (H / 7))) || p.pts[0][0] - q.pts[0][0]);
   return { base, mid: near(mid), top, sun };
 };

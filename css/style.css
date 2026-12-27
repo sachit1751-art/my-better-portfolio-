@@ -92,7 +92,7 @@ h2 .paint + .paint { margin-top: -.04em; }
 /* sunset */
 .hello { height: max(112svh, 720px); padding: 13svh var(--edge) 0; color: #fff; overflow: hidden; }
 .hello h2 { font-size: clamp(60px, 13vw, 220px); }
-.hello-foot { position: absolute; left: var(--edge); right: var(--edge); bottom: 76px; display: grid; gap: 22px; } .hello-foot .lead { max-width: 25em; }
+.hello-foot { position: absolute; left: var(--edge); right: var(--edge); bottom: 68px; display: grid; gap: 22px; max-width: 720px; padding: clamp(20px, 2.4vw, 32px); border-radius: 16px; background: rgba(14, 16, 72, .68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 12px 36px rgba(8, 10, 48, .28); } .hello-foot .lead { max-width: 26em; }
 
 .tray { position: fixed; right: 18px; bottom: 16px; z-index: 7; display: flex; align-items: center; gap: 2px; background: #fff; color: var(--ink); border-radius: 12px; padding: 5px; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(16, 20, 80, .2), 0 10px 26px rgba(16, 20, 80, .16); }
 .tray button:not(#pause) { max-width: 0; padding-inline: 0; opacity: 0; overflow: hidden; white-space: nowrap; transition: max-width .3s, padding .3s, opacity .2s; } .tray:hover button, .tray:focus-within button { max-width: 120px; padding-inline: 10px; opacity: 1; }

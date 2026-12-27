@@ -7,7 +7,7 @@ window.SITE = {
   email: 'mailto:sachit1751@gmail.com',
   portfolio3d: 'https://sachin-portfoli.vercel.app/',
   brushes: 12,            // how many work on the page (the sunset calls in more)
-  swarm: 42,              // how many extra arrive for the sunset
+  swarm: 6,               // how many extra arrive for the sunset (kept low for smooth frames)
 };
 
 /* Tubes of paint. Each letter or stroke is loaded with three of these. */
