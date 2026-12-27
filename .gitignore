@@ -1,0 +1,9 @@
+# reference clips, raw footage and edits stay on disk
+/*.mp4
+/*.mov
+/*.m4v
+/raw_video*
+/edit/
+.DS_Store
+.venv/
+__pycache__/

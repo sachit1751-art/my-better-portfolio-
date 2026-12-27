@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ravi Paribrajak, painted live</title>
+<meta name="description" content="The portfolio of Ravi Paribrajak, a developer who builds apps and websites and films how they work. Twelve brushes paint it while you watch.">
+<meta name="theme-color" content="#F1F2F0">
+<meta property="og:title" content="Ravi Paribrajak, painted live">
+<meta property="og:description" content="A portfolio that twelve brushes paint while you watch.">
+<meta property="og:image" content="docs/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231C2FD0'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='%23FFC20E'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<div class="surface" aria-hidden="true"><canvas id="paint"></canvas></div>
+
+<header class="bar">
+  <a class="name" href="#home">Ravi Paribrajak</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a><a href="#story">Story</a><a href="#paint-me">Paint me</a><a href="#hello">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero" data-ink="dark">
+    <h1 aria-label="Ravi Paribrajak"><span class="paint">RA</span><span class="paint">VI</span></h1>
+    <div class="sun"></div>
+    <div class="portrait" role="img" aria-label="Painted portrait of Ravi looking to the left in front of a yellow sun"></div>
+    <div class="hero-left">
+      <p class="lead wash">I build apps and websites, then film how they work.</p>
+      <p class="acts wash"><a class="button" href="#work">See the work</a><a class="link" data-href="youtube">Watch on YouTube</a></p>
+    </div>
+    <div class="hero-right">
+      <p class="wash">Cursors built my last portfolio, and <a data-href="lastPortfolio">790K people watched</a>. Twelve brushes are painting this one.</p>
+      <p class="wash">Ravi is the Sanskrit word for sun, so I asked for a big one.</p>
+    </div>
+  </section>
+
+  <section id="work" class="work" data-ink="light">
+    <div class="work-top">
+      <h2 aria-label="Things I built"><span class="paint">THINGS</span><span class="paint">I BUILT</span></h2>
+      <p class="wash">Each one starts as a pencil sketch. Open any of them to watch it work.</p>
+    </div>
+    <div class="wall"></div>
+    <div class="apps">
+      <h3 class="wash">I also make things you can install</h3>
+      <ul></ul>
+    </div>
+  </section>
+
+  <section id="story" class="story" data-ink="dark">
+    <h2 aria-label="How I got here"><span class="paint">HOW I</span><span class="paint">GOT HERE</span></h2>
+    <ol></ol>
+  </section>
+
+  <section id="paint-me" class="play" data-ink="dark">
+    <div class="play-side">
+      <h2 aria-label="Your turn"><span class="paint">YOUR</span><span class="paint">TURN</span></h2>
+      <p class="wash">That’s me in pencil. Pick a colour and paint me however you like, then keep the picture.</p>
+      <div class="tubes" role="group" aria-label="Paint colour"></div>
+      <div class="play-acts wash">
+        <label>Brush size <input id="size" type="range" min="10" max="110" value="42"></label>
+        <button type="button" class="button" id="save">Save the picture</button>
+        <button type="button" class="link" id="wipe">Start again</button>
+      </div>
+    </div>
+    <div class="easel" aria-label="A canvas you can paint on" role="img"></div>
+  </section>
+
+  <section id="hello" class="hello" data-ink="light">
+    <h2 aria-label="Say hello"><span class="paint">SAY</span><span class="paint">HELLO</span></h2>
+    <div class="hello-foot">
+      <p class="lead wash">I take on apps, websites and hardware prototypes. Tell me what you want to make.</p>
+      <p class="acts wash"><a class="button sunny" data-href="instagram">Message me on Instagram</a><a class="link" data-href="youtube">YouTube</a><a class="link" data-href="github">GitHub</a></p>
+    </div>
+  </section>
+</main>
+
+<canvas id="brushes" aria-hidden="true"></canvas>
+
+<div class="tray" role="group" aria-label="Painting controls">
+  <span class="tray-count"><b id="done">0</b> of <b id="total">0</b> painted</span>
+  <button type="button" id="pause">Pause</button>
+  <button type="button" id="speed" aria-label="Painting speed">1×</button>
+  <button type="button" id="sound" aria-pressed="false">Sound off</button>
+  <button type="button" id="again">Start over</button>
+</div>
+
+<script src="js/content.js"></script>
+<script src="js/pictures.js"></script>
+<script src="js/letters.js"></script>
+<script src="js/paint.js"></script>
+<script src="js/brushes.js"></script>
+<script src="js/crew.js"></script>
+<script src="js/sunset.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
