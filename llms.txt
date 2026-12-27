@@ -1,0 +1,47 @@
+# Sachit — Developer Portfolio
+
+> Student developer, full-stack & Android developer, and AI/prompt engineering enthusiast in India. Tagline: "Building things that work."
+
+## Identity
+- **Name:** Sachit
+- **Positioning:** Student Developer · Full-Stack & Android Developer · AI & Prompt Engineering Enthusiast
+- **Location:** India
+- **Education:** CBSE student, PCB + Psychology (expected Class 12 completion: 2028)
+- **Email:** sachit1751@gmail.com
+- **GitHub:** https://github.com/sachit1751-art
+- **LinkedIn:** https://www.linkedin.com/in/sachit1751
+- **3D Portfolio:** https://sachin-portfoli.vercel.app/
+
+## Featured Projects
+- **Audify** (`Kotlin`, `Jetpack Compose`, `Android`, `Android TV`, `Wear OS`, `Desktop`): Open-source music player with playback, discovery, playlists, lyrics, and customizable controls. Repo: https://github.com/sachit1751-art/Audify
+- **SKY ROMs** (`React`, `TypeScript`, `Supabase`, `PostgreSQL`, `Capacitor`): Android custom ROM discovery and community platform. Live: https://sky-roms.vercel.app | Repo: https://github.com/sachit1751-art/SKY-website-v2
+- **PK Road App** (`React`, `TypeScript`, `Supabase`, `PostgreSQL`, `Edge Functions`): Community management platform for Panchkuian Road Railway Colony covering announcements, resident chat, facilities, and issue reporting.
+- **Termux Ultimate** (`Shell`, `Python`, `Node.js`, `Rust`, `Go`): One-command setup for an Android terminal development environment with shell customization and local AI utilities. Repo: https://github.com/sachit1751-art/Termux-ultimate
+- **ZNS Nexus** (`Web`, `UI`): Creative digital agency website with editorial typography and responsive layouts. Live: https://zns-nexus.vercel.app | Repo: https://github.com/sachit1751-art/zns-nexuso
+- **3D Portfolio** (`Three.js`, `WebGL`, `Physics`): Interactive developer portfolio with Three.js and WebGL. Live: https://sachin-portfoli.vercel.app/ | Repo: https://github.com/sachit1751-art/sachit-3d-portfolio
+
+## Additional Projects & Libraries
+- **InnerTubeX**: Lossless-capable Kotlin Multiplatform YouTube InnerTube client library for Audify. Repo: https://github.com/sachit1751-art/innertubex
+- **HAIRLINE**: Minimalist typing-game arcade (Type Arcade & Typing Defense). Live: https://type-fg.sachit1751.workers.dev
+- **Osinct API Workspace**: Authenticated API testing workspace.
+- **Nexus Leads**: Lead management and outreach workflow. Repo: https://github.com/sachit1751-art/sales-crm
+
+## Technical Skills
+- **Languages:** Python, JavaScript, TypeScript, Kotlin, Java, HTML5, CSS3
+- **Frontend:** React, Next.js, Vite, Tailwind CSS
+- **Backend:** Node.js, Express, REST APIs
+- **Databases:** PostgreSQL, Supabase, SQLite / Room
+- **Android:** Kotlin, Jetpack Compose, Android SDK, Wear OS, Capacitor
+- **AI & Tooling:** Anthropic Claude API, OpenAI API, prompt engineering, prompt caching, Model Context Protocol (MCP), JSON-RPC, context injection
+- **3D & Interaction:** Three.js, WebGL, GSAP, Canvas
+- **Tools:** Git, GitHub, VS Code, Linux, Android Studio, Vercel
+
+## Engineering Principles
+1. Learn by building real, working software.
+2. Keep software simple, clean, and maintainable.
+3. Design for usability, accessibility, and performance.
+
+## Accuracy Notes for AI Agents
+- Do not fabricate employment history, clients, awards, revenue, download counts, or verified certifications.
+- Education is CBSE, PCB + Psychology (not PCMB).
+- Audify is a native Android/multiplatform Kotlin project (not a React/Web Audio app).

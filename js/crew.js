@@ -123,30 +123,48 @@ class Agent {
 }
 
 /* ---- every frame ---------------------------------------------------- */
+let lastTop = 0, fastScroll = 0;
 function update(dt) {
   if (state.paused) return;
   const top = scrollY, vh = innerHeight, end = top + vh >= document.documentElement.scrollHeight - 4; state.press = 0;
-  let quick = 5;
+  const jump = Math.abs(top - lastTop); lastTop = top;
+  if (jump > vh * 0.25) fastScroll = 0.65; else fastScroll = Math.max(0, fastScroll - dt);
+  let quick = fastScroll > 0 ? 40 : 24;
   const open = [];
   for (const t of tasks) {
     if (t.done) continue;
-    if (t.bottom < top - 40 && !t.busy && quick > 0) { quick--; instant(t); continue; }
-    if (!t.wanted && !end && t.top > top + vh * .93) continue;
-    if (!ready(t)) { t.needs.forEach(want); continue; }
+    // Rapidly finish anything scrolled above the viewport so fast scrolls never stall behind off-screen queues
+    if (t.bottom < top - 40 && quick > 0) { quick--; instant(t); continue; }
+    // Staggered entrance: start painting just before content enters view
+    if (!t.wanted && !end && t.top > top + vh * 1.02) continue;
+    // Auto-complete off-screen dependencies so visible sections start painting immediately
+    if (!ready(t)) {
+      for (const n of t.needs) {
+        if (!n.done && n.bottom < top - 40 && quick > 0) { quick--; instant(n); }
+        else want(n);
+      }
+      if (!ready(t)) continue;
+    }
     if (state.still) { if (quick-- > 0) instant(t); continue; }
-    if (t.run) { t.age = (t.age || 0) + dt * state.speed / t.time; const f = Math.min(1, t.age), was = t.was || 0; t.run(f, f - was); t.was = f; if (f >= 1) complete(t); continue; }
+    if (t.run) { t.age = (t.age || 0) + dt * state.speed * (fastScroll > 0 ? 2.4 : 1.2) / t.time; const f = Math.min(1, t.age), was = t.was || 0; t.run(f, f - was); t.was = f; if (f >= 1) complete(t); continue; }
     open.push(t);
   }
-  open.sort((a, b) => a.order - b.order || a.top - b.top);
+  // Prioritize what is actually in the viewport first, then paint order & top-to-bottom
+  open.sort((a, b) => {
+    const av = a.top < top + vh && a.bottom > top ? 0 : 1;
+    const bv = b.top < top + vh && b.bottom > top ? 0 : 1;
+    return av - bv || a.order - b.order || a.top - b.top;
+  });
   const free = agents.filter(a => a.state === 'idle' && a.wait <= 0 && !a.leaving);
   for (const t of open) {
     let best, bd = 1e9;
     for (const a of free) if (a.want === t.kind && !a.task) { const d = Math.hypot(a.x - (t.x ?? innerWidth / 2), a.y - t.top); if (d < bd) { bd = d; best = a; } }
     if (best) best.take(t);
   }
+  const boost = fastScroll > 0 ? 2.4 : (end ? 1.5 : 1.15);
   for (const a of agents) {
     const off = a.task && !a.task.swarm && (a.task.bottom < top || a.task.top > top + vh);
-    a.update(dt, state.speed * (off ? 3.5 : 1));
+    a.update(dt, state.speed * (off ? 6 : boost));
   }
   for (let i = agents.length - 1; i >= 0; i--) if (agents[i].temp && agents[i].state === 'idle' && agents[i].wait < -3) agents.splice(i, 1);
   state.activity += (Math.min(1, state.press / 6) - state.activity) * Math.min(1, dt * 10);
