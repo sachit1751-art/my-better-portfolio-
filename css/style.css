@@ -46,9 +46,9 @@ section { position: relative; }
 .hero { height: max(100svh, 620px); overflow: hidden; --cap: min(18vw, 34svh); }
 .hero h1 { position: absolute; inset: 20svh var(--edge) auto; display: flex; justify-content: space-between; font-size: var(--cap); font-weight: 400; letter-spacing: -.01em; }
 .sun { position: absolute; left: 50%; top: 41svh; width: min(39vw, 64svh); aspect-ratio: 1; transform: translate(-50%, -50%); }
-.portrait { position: absolute; width: min(43.5vw, 74svh); aspect-ratio: 1200 / 1102; left: 50%; top: 19svh; transform: translateX(-33%); }
-.hero-left { position: absolute; left: var(--edge); top: 66svh; width: min(31vw, 460px); display: grid; gap: 26px; }
-.hero-right { position: absolute; right: var(--edge); top: 66svh; width: min(17vw, 256px); display: grid; gap: 12px; font-size: 16px; line-height: 1.45; color: var(--ink); }
+.portrait { position: absolute; width: min(41vw, 68svh); aspect-ratio: 1200 / 1102; left: 50%; top: 15svh; transform: translateX(-50%); }
+.hero-left { position: absolute; left: var(--edge); top: 64svh; width: min(30vw, 440px); display: grid; gap: 24px; }
+.hero-right { position: absolute; right: var(--edge); top: 59svh; width: min(19vw, 270px); display: grid; gap: 12px; font-size: 16px; line-height: 1.45; color: var(--ink); }
 .hero-right p, .cap p, .tale p { text-wrap: pretty; }
 .hero-right p + p { color: var(--soft); } .hero-right a { font-weight: 600; text-underline-offset: 3px; }
 

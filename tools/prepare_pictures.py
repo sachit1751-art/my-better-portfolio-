@@ -97,7 +97,7 @@ def add(key, paint, line):
     out[key] = e
 
 
-p, l = portrait("portrait-hero.webp", (150, 90, 1500, 1330), 1200, 5)
+p, l = portrait("portrait-hero.webp", (0, 0, 1200, 1102), 1200, 5)
 add("portrait", p, l)
 _, l = portrait("portrait-front.webp", (0, 0, 1200, 1260), 1000, 4)
 add("front", None, l)
