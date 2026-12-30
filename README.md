@@ -1,12 +1,12 @@
 # Sachit — Painted Portfolio
 
-My personal portfolio, painted live in the browser by twelve brushes.
+My personal portfolio, painted live in the browser by twelve brushes. **[Live site →](https://my-better-portfolio.sachit1751.workers.dev/)**
 
-It opens on an empty canvas. A brush spirals out a yellow sun, others paint **SACHIT** across it, and the portrait moves from pencil sketch to paint. Scroll and the brushes follow you through my featured projects, how I work, and an interactive easel. At the end, 42 more arrive and paint a sunset.
+It opens on an empty canvas. A brush spirals out a yellow sun, others paint **SACHIT** across it, and the portrait moves from pencil sketch to paint. Scroll and the brushes follow you through my featured projects, how I work, and an interactive easel. At the end, brushes arrive and paint a sunset.
 
 ## Featured Projects
 
-- **Audify** — Open-source music player for Android, Android TV, Wear OS, and Windows desktop (`Kotlin`, `Jetpack Compose`). [GitHub](https://github.com/sachit1751-art/Audify)
+- **Audify** — Open-source music player for Android, Android TV, Wear OS, and Windows desktop (`Kotlin`, `Jetpack Compose`). [Live](https://audify-music.vercel.app) · [GitHub](https://github.com/sachit1751-art/Audify)
 - **SKY ROMs** — Android custom ROM discovery and community platform (`React`, `TypeScript`, `Supabase`, `PostgreSQL`, `Capacitor`). [Live](https://sky-roms.vercel.app) · [GitHub](https://github.com/sachit1751-art/SKY-website-v2)
 - **PK Road App** — Community management platform for Panchkuian Road Railway Colony (`React`, `TypeScript`, `Supabase`, `PostgreSQL`).
 - **Termux Ultimate** — One-command setup for an Android terminal dev environment (`Shell`, `Python`, `Node.js`, `Rust`, `Go`). [GitHub](https://github.com/sachit1751-art/Termux-ultimate)
@@ -16,7 +16,7 @@ It opens on an empty canvas. A brush spirals out a yellow sun, others paint **SA
 ### More Tools, Libraries & Experiments
 
 - **InnerTubeX** — Lossless-capable Kotlin Multiplatform YouTube InnerTube client library. [GitHub](https://github.com/sachit1751-art/innertubex)
-- **HAIRLINE** — Minimalist typing-game arcade. [Live](https://type-fg.sachit1751.workers.dev)
+- **HAIRLINE** — Minimalist typing-game arcade. [Live](https://type-fg.sachit1751.workers.dev) · [GitHub](https://github.com/sachit1751-art/Type-fight-)
 - **Osinct API Workspace** — Authenticated API testing workspace.
 - **Nexus Leads** — Lead management and outreach workflow. [GitHub](https://github.com/sachit1751-art/sales-crm)
 

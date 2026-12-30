@@ -2,6 +2,10 @@
 
 > Student developer, full-stack & Android developer, and AI/prompt engineering enthusiast in India. Tagline: "Building things that work."
 
+## Live Site
+- **Painted Portfolio:** https://my-better-portfolio.sachit1751.workers.dev/
+- **Repository:** https://github.com/sachit1751-art/my-better-portfolio-
+
 ## Identity
 - **Name:** Sachit
 - **Positioning:** Student Developer · Full-Stack & Android Developer · AI & Prompt Engineering Enthusiast
@@ -13,7 +17,7 @@
 - **3D Portfolio:** https://sachin-portfoli.vercel.app/
 
 ## Featured Projects
-- **Audify** (`Kotlin`, `Jetpack Compose`, `Android`, `Android TV`, `Wear OS`, `Desktop`): Open-source music player with playback, discovery, playlists, lyrics, and customizable controls. Repo: https://github.com/sachit1751-art/Audify
+- **Audify** (`Kotlin`, `Jetpack Compose`, `Android`, `Android TV`, `Wear OS`, `Desktop`): Open-source music player with playback, discovery, playlists, lyrics, and customizable controls. Live: https://audify-music.vercel.app | Repo: https://github.com/sachit1751-art/Audify
 - **SKY ROMs** (`React`, `TypeScript`, `Supabase`, `PostgreSQL`, `Capacitor`): Android custom ROM discovery and community platform. Live: https://sky-roms.vercel.app | Repo: https://github.com/sachit1751-art/SKY-website-v2
 - **PK Road App** (`React`, `TypeScript`, `Supabase`, `PostgreSQL`, `Edge Functions`): Community management platform for Panchkuian Road Railway Colony covering announcements, resident chat, facilities, and issue reporting.
 - **Termux Ultimate** (`Shell`, `Python`, `Node.js`, `Rust`, `Go`): One-command setup for an Android terminal development environment with shell customization and local AI utilities. Repo: https://github.com/sachit1751-art/Termux-ultimate
@@ -22,7 +26,7 @@
 
 ## Additional Projects & Libraries
 - **InnerTubeX**: Lossless-capable Kotlin Multiplatform YouTube InnerTube client library for Audify. Repo: https://github.com/sachit1751-art/innertubex
-- **HAIRLINE**: Minimalist typing-game arcade (Type Arcade & Typing Defense). Live: https://type-fg.sachit1751.workers.dev
+- **HAIRLINE**: Minimalist typing-game arcade (Type Arcade & Typing Defense). Live: https://type-fg.sachit1751.workers.dev | Repo: https://github.com/sachit1751-art/Type-fight-
 - **Osinct API Workspace**: Authenticated API testing workspace.
 - **Nexus Leads**: Lead management and outreach workflow. Repo: https://github.com/sachit1751-art/sales-crm
 
