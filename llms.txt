@@ -17,18 +17,18 @@
 - **3D Portfolio:** https://sachin-portfoli.vercel.app/
 
 ## Featured Projects
-- **Audify** (`Kotlin`, `Jetpack Compose`, `Android`, `Android TV`, `Wear OS`, `Desktop`): Open-source music player with playback, discovery, playlists, lyrics, and customizable controls. Live: https://audify-music.vercel.app | Repo: https://github.com/sachit1751-art/Audify
-- **SKY ROMs** (`React`, `TypeScript`, `Supabase`, `PostgreSQL`, `Capacitor`): Android custom ROM discovery and community platform. Live: https://sky-roms.vercel.app | Repo: https://github.com/sachit1751-art/SKY-website-v2
-- **PK Road App** (`React`, `TypeScript`, `Supabase`, `PostgreSQL`, `Edge Functions`): Community management platform for Panchkuian Road Railway Colony covering announcements, resident chat, facilities, and issue reporting.
-- **Termux Ultimate** (`Shell`, `Python`, `Node.js`, `Rust`, `Go`): One-command setup for an Android terminal development environment with shell customization and local AI utilities. Repo: https://github.com/sachit1751-art/Termux-ultimate
-- **ZNS Nexus** (`Web`, `UI`): Creative digital agency website with editorial typography and responsive layouts. Live: https://zns-nexus.vercel.app | Repo: https://github.com/sachit1751-art/zns-nexuso
-- **3D Portfolio** (`Three.js`, `WebGL`, `Physics`): Interactive developer portfolio with Three.js and WebGL. Live: https://sachin-portfoli.vercel.app/ | Repo: https://github.com/sachit1751-art/sachit-3d-portfolio
+- **Audify** (`30K+ downloads`, `Kotlin`, `Jetpack Compose`, `Android`, `Android TV`, `Wear OS`, `Windows`): Free, open-source music player with playlists, synced lyrics, and custom controls. Live: https://audify-music.vercel.app | Repo: https://github.com/sachit1751-art/Audify
+- **SKY ROMs** (`React`, `TypeScript`, `Tailwind CSS`, `Express`, `Vite`): A hub for Android custom ROMs. Browse devices, find builds, grab downloads, and talk with other users. Live: https://sky-roms.vercel.app | Repo: https://github.com/sachit1751-art/SKY-website-v2
+- **PK Road App** (`TypeScript`, `Supabase`, `PostgreSQL`): A colony app for Panchkuian Road Railway Colony with announcements, group chat, facility info, and issue reporting.
+- **Termux Ultimate** (`Shell`, `Python`): Sets up a full coding environment inside Termux on Android with one command. Repo: https://github.com/sachit1751-art/Termux-ultimate
+- **ZNS Nexus** (`Next.js`, `React`, `GSAP`): Website for a creative and motion agency with smooth scroll animations, dark/light sections, and a custom cursor. Live: https://zns-nexus.vercel.app | Repo: https://github.com/sachit1751-art/zns-nexuso
+- **3D Portfolio** (`React`, `TypeScript`, `Three.js`, `WebGL`): Earlier interactive portfolio with a 3D WebGL scene. Live: https://sachin-portfoli.vercel.app/ | Repo: https://github.com/sachit1751-art/sachit-3d-portfolio
 
 ## Additional Projects & Libraries
-- **InnerTubeX**: Lossless-capable Kotlin Multiplatform YouTube InnerTube client library for Audify. Repo: https://github.com/sachit1751-art/innertubex
-- **HAIRLINE**: Minimalist typing-game arcade (Type Arcade & Typing Defense). Live: https://type-fg.sachit1751.workers.dev | Repo: https://github.com/sachit1751-art/Type-fight-
-- **Osinct API Workspace**: Authenticated API testing workspace.
-- **Nexus Leads**: Lead management and outreach workflow. Repo: https://github.com/sachit1751-art/sales-crm
+- **InnerTubeX**: Kotlin Multiplatform YouTube InnerTube client forked for Audify with SABR/UMP streaming. Repo: https://github.com/sachit1751-art/innertubex
+- **HAIRLINE**: Typing-game arcade with Type Arcade and three-lane Typing Defense. Live: https://type-fg.sachit1751.workers.dev | Repo: https://github.com/sachit1751-art/Type-fight-
+- **Osinct API Workspace**: Authenticated API testing tool for REST endpoints.
+- **Nexus Leads**: Next.js web app for tracking leads and managing outreach. Repo: https://github.com/sachit1751-art/sales-crm
 
 ## Technical Skills
 - **Languages:** Python, JavaScript, TypeScript, Kotlin, Java, HTML5, CSS3

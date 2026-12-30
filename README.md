@@ -6,19 +6,19 @@ It opens on an empty canvas. A brush spirals out a yellow sun, others paint **SA
 
 ## Featured Projects
 
-- **Audify** — Open-source music player for Android, Android TV, Wear OS, and Windows desktop (`Kotlin`, `Jetpack Compose`). [Live](https://audify-music.vercel.app) · [GitHub](https://github.com/sachit1751-art/Audify)
-- **SKY ROMs** — Android custom ROM discovery and community platform (`React`, `TypeScript`, `Supabase`, `PostgreSQL`, `Capacitor`). [Live](https://sky-roms.vercel.app) · [GitHub](https://github.com/sachit1751-art/SKY-website-v2)
-- **PK Road App** — Community management platform for Panchkuian Road Railway Colony (`React`, `TypeScript`, `Supabase`, `PostgreSQL`).
-- **Termux Ultimate** — One-command setup for an Android terminal dev environment (`Shell`, `Python`, `Node.js`, `Rust`, `Go`). [GitHub](https://github.com/sachit1751-art/Termux-ultimate)
-- **ZNS Nexus** — Creative digital agency website. [Live](https://zns-nexus.vercel.app) · [GitHub](https://github.com/sachit1751-art/zns-nexuso)
-- **3D Portfolio** — Interactive developer portfolio built with Three.js and WebGL. [Live](https://sachin-portfoli.vercel.app/) · [GitHub](https://github.com/sachit1751-art/sachit-3d-portfolio)
+- **Audify** (`30K+ downloads`) — Free, open-source music player for Android, Android TV, Wear OS, and Windows with playlists, synced lyrics, and custom controls. [Live](https://audify-music.vercel.app) · [GitHub](https://github.com/sachit1751-art/Audify)
+- **SKY ROMs** — A hub for Android custom ROMs. Browse devices, find builds, grab downloads, and talk with other people running them. [Live](https://sky-roms.vercel.app) · [GitHub](https://github.com/sachit1751-art/SKY-website-v2)
+- **PK Road App** — A colony app for Panchkuian Road Railway Colony with announcements, group chat, facility info, and issue reporting.
+- **Termux Ultimate** — Sets up a full coding environment inside Termux on Android with one command. [GitHub](https://github.com/sachit1751-art/Termux-ultimate)
+- **ZNS Nexus** — Website for a creative and motion agency built with Next.js and GSAP. [Live](https://zns-nexus.vercel.app) · [GitHub](https://github.com/sachit1751-art/zns-nexuso)
+- **3D Portfolio** — My earlier interactive portfolio built with React, TypeScript, and Three.js/WebGL. [Live](https://sachin-portfoli.vercel.app/) · [GitHub](https://github.com/sachit1751-art/sachit-3d-portfolio)
 
 ### More Tools, Libraries & Experiments
 
-- **InnerTubeX** — Lossless-capable Kotlin Multiplatform YouTube InnerTube client library. [GitHub](https://github.com/sachit1751-art/innertubex)
-- **HAIRLINE** — Minimalist typing-game arcade. [Live](https://type-fg.sachit1751.workers.dev) · [GitHub](https://github.com/sachit1751-art/Type-fight-)
-- **Osinct API Workspace** — Authenticated API testing workspace.
-- **Nexus Leads** — Lead management and outreach workflow. [GitHub](https://github.com/sachit1751-art/sales-crm)
+- **InnerTubeX** — Kotlin Multiplatform YouTube InnerTube client forked for Audify with SABR/UMP streaming. [GitHub](https://github.com/sachit1751-art/innertubex)
+- **HAIRLINE** — Typing-game arcade with Type Arcade and three-lane Typing Defense. [Live](https://type-fg.sachit1751.workers.dev) · [GitHub](https://github.com/sachit1751-art/Type-fight-)
+- **Osinct API Workspace** — Authenticated API testing tool for REST endpoints.
+- **Nexus Leads** — Next.js web app for tracking leads and managing outreach. [GitHub](https://github.com/sachit1751-art/sales-crm)
 
 ## What's in it
 

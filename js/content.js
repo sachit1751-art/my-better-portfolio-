@@ -21,31 +21,31 @@ window.PAINT = {
 
 /* id must match a picture made by tools/prepare_pictures.py (and optional media/<id>.mp4 if video: true) */
 window.WORK = [
-  { id: 'audify', title: 'Audify', url: 'https://github.com/sachit1751-art/Audify', note: 'Kotlin · Compose',
-    text: 'Open-source music player for Android, Android TV, Wear OS, and Windows desktop with playback, playlists, lyrics, and customizable controls.' },
-  { id: 'sky-roms', title: 'SKY ROMs', url: 'https://sky-roms.vercel.app', note: 'React · Supabase',
-    text: 'Android custom ROM discovery and community platform with device resources, ROM listings, community features, and admin tools.' },
-  { id: 'pk-road', title: 'PK Road App', url: 'https://github.com/sachit1751-art', note: 'TypeScript · SQL',
-    text: 'Community management platform for Panchkuian Road Railway Colony covering announcements, resident chat, facilities, and issue reporting.' },
+  { id: 'audify', title: 'Audify', url: 'https://audify-music.vercel.app', note: '30K+ downloads',
+    text: 'Free, open-source music player for Android, Android TV, Wear OS, and Windows. Plays your music with playlists, synced lyrics, and custom controls.' },
+  { id: 'sky-roms', title: 'SKY ROMs', url: 'https://sky-roms.vercel.app', note: 'React · TypeScript',
+    text: 'A hub for Android custom ROMs. Browse devices, find builds, grab downloads, and talk with other people running them.' },
+  { id: 'pk-road', title: 'PK Road App', url: 'https://github.com/sachit1751-art', note: 'TypeScript · Supabase',
+    text: 'A colony app for Panchkuian Road Railway Colony. Residents get announcements, group chat, facility info, and a way to report issues.' },
   { id: 'termux-ultimate', title: 'Termux Ultimate', url: 'https://github.com/sachit1751-art/Termux-ultimate', note: 'Shell · Python',
-    text: 'One-command setup for an Android terminal dev environment with shell customization, Python, Node.js, Rust, Go, and local AI utilities.' },
-  { id: 'zns-nexus', title: 'ZNS Nexus', url: 'https://zns-nexus.vercel.app', note: 'Web · UI',
-    text: 'Creative digital agency website designed with bold editorial typography, responsive layouts, and clean showcase sections.' },
+    text: 'Sets up a full coding environment inside Termux on Android with one command. Adds a better shell, runtimes, and local dev tools.' },
+  { id: 'zns-nexus', title: 'ZNS Nexus', url: 'https://zns-nexus.vercel.app', note: 'Next.js · GSAP',
+    text: 'Website for a creative and motion agency. Built with Next.js and GSAP for smooth scroll animations, dark/light sections, and a custom cursor.' },
   { id: '3d-portfolio', title: '3D Portfolio', url: 'https://sachin-portfoli.vercel.app/', note: 'Three.js · WebGL',
-    text: 'Interactive developer portfolio built with Three.js, WebGL, and physics-based interactions.' },
+    text: 'My earlier interactive portfolio built with React, TypeScript, and Three.js. Features a 3D WebGL scene you can explore.' },
 ];
 
 window.APPS = [
-  { title: 'InnerTubeX', text: 'Lossless-capable Kotlin Multiplatform YouTube InnerTube client library built for Audify.', url: 'https://github.com/sachit1751-art/innertubex' },
-  { title: 'HAIRLINE', text: 'Minimalist typing-game arcade with Type Arcade and three-lane Typing Defense.', url: 'https://type-fg.sachit1751.workers.dev' },
-  { title: 'Osinct API Workspace', text: 'Authenticated API testing workspace for exploring and debugging REST endpoints.', url: 'https://github.com/sachit1751-art' },
-  { title: 'Nexus Leads', text: 'Lead management and outreach workflow web application.', url: 'https://github.com/sachit1751-art/sales-crm' },
+  { title: 'InnerTubeX', text: 'Kotlin Multiplatform YouTube InnerTube client I forked for Audify, with SABR/UMP streaming and search, browse, and playlist APIs.', url: 'https://github.com/sachit1751-art/innertubex' },
+  { title: 'HAIRLINE', text: 'A small typing-game arcade with two modes: side-scrolling Type Arcade and three-lane Typing Defense.', url: 'https://type-fg.sachit1751.workers.dev' },
+  { title: 'Osinct API Workspace', text: 'An authenticated API testing tool for poking at and debugging REST endpoints.', url: 'https://github.com/sachit1751-art' },
+  { title: 'Nexus Leads', text: 'A Next.js web app for tracking leads and managing outreach.', url: 'https://github.com/sachit1751-art/sales-crm' },
 ];
 
 window.STORY = [
   { year: 'Focus', title: 'Full-Stack & Android', text: 'Python, TypeScript, Kotlin, React, Next.js, Node.js, PostgreSQL, Supabase, and Jetpack Compose.' },
-  { year: 'AI', title: 'AI & Tooling', text: 'Claude & OpenAI APIs, prompt engineering, prompt caching, MCP, JSON-RPC, and automation workflows.' },
+  { year: 'AI', title: 'AI & Tooling', text: 'Claude and OpenAI APIs, prompt engineering, prompt caching, MCP, JSON-RPC, and automation scripts.' },
   { year: 'School', title: 'CBSE · PCB + Psychology', text: 'Student developer in India. Expected Class 12 completion in 2028.' },
-  { year: 'Way', title: 'Learn by building', text: 'Keep software simple and maintainable. Design for usability, accessibility, and real utility.' },
-  { year: 'Now', title: 'Building things that work', text: 'Shipping practical projects across web, Android, and developer tooling.' },
+  { year: 'Way', title: 'Learn by building', text: 'Ship real things, keep the code simple, and care about how it feels to use.' },
+  { year: 'Now', title: 'Building things that work', text: 'Making practical apps across web, Android, and terminal tools.' },
 ];
