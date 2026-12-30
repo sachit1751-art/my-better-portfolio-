@@ -238,10 +238,23 @@ function drive(dt) {
   const want = Crew.waiting() ? 0 : innerHeight * .62; tv += (want - tv) * (1 - Math.exp(-dt * 3)); ty = Math.min(max, ty + tv * dt); scrollTo(0, ty);
   if (ty >= max - 1 && !Crew.waiting()) tour = false;
 }
-const bar = $('.bar'), secs = $$('main section'), links = $$('.bar nav a'); let lastY = 0;
+const bar = $('.bar'), secs = $$('main section'), links = $$('.bar nav a'), menuBtn = $('.menu-btn'), menuLabel = $('.menu-label'); let lastY = 0;
+const setMenu = open => {
+  if (!menuBtn) return;
+  bar.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Menu';
+};
+if (menuBtn) {
+  menuBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!bar.classList.contains('open')); });
+  links.forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', e => { if (bar.classList.contains('open') && !bar.contains(e.target)) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) setMenu(false); });
+}
 function header() {
   const y = scrollY; let cur = secs[0]; for (const s of secs) if (s.offsetTop <= y + 60) cur = s;
-  bar.classList.toggle('light', cur.dataset.ink === 'light'); bar.classList.toggle('moved', y > 60); if (Math.abs(y - lastY) > 6) { bar.classList.toggle('away', y > lastY && y > innerHeight * .4); lastY = y; }
+  bar.classList.toggle('light', cur.dataset.ink === 'light'); bar.classList.toggle('moved', y > 60);
+  if (Math.abs(y - lastY) > 6) { const away = y > lastY && y > innerHeight * .4 && !bar.classList.contains('open'); bar.classList.toggle('away', away); lastY = y; }
   links.forEach(a => a.hash === '#' + cur.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
 }
 

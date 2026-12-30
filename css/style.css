@@ -41,6 +41,12 @@ section { position: relative; }
 /* once the page has moved, the links sit on the same white card as the controls, so they never print over text */
 .bar .name, .bar nav { border-radius: 12px; padding: 10px 14px; margin: -10px -14px; transition: background .25s, box-shadow .25s; }
 .bar.moved { color: var(--ink); } .bar.moved .name, .bar.moved nav { background: #fff; box-shadow: 0 1px 2px rgba(16, 20, 80, .2), 0 10px 26px rgba(16, 20, 80, .16); }
+.menu-btn { display: none; pointer-events: auto; align-items: center; gap: 8px; border: 0; background: none; cursor: pointer; font: 600 14px/1 'Instrument Sans', system-ui, sans-serif; color: inherit; border-radius: 10px; padding: 10px 14px; min-height: 44px; transition: background .2s, box-shadow .2s; }
+.menu-icon { position: relative; width: 16px; height: 10px; display: block; }
+.menu-icon span { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor; transition: transform .22s ease, top .22s ease; }
+.menu-icon span:first-child { top: 1px; } .menu-icon span:last-child { top: 7px; }
+.bar.open .menu-icon span:first-child { top: 4px; transform: rotate(45deg); }
+.bar.open .menu-icon span:last-child { top: 4px; transform: rotate(-45deg); }
 
 /* hero */
 .hero { height: max(100svh, 620px); overflow: hidden; --cap: min(18vw, 34svh); }
@@ -102,12 +108,16 @@ h2 .paint + .paint { margin-top: -.04em; }
 @media (max-width: 820px) {
   body { font-size: 17px; }
   section { scroll-margin-top: 68px; }
-  .bar { padding: 14px 16px; font-size: 14px; gap: 10px; }
-  .bar .name, .bar nav { padding: 8px 10px; margin: -8px -6px; border-radius: 10px; }
-  .bar .name { white-space: nowrap; flex-shrink: 0; }
-  .bar nav { gap: 12px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .bar nav::-webkit-scrollbar { display: none; }
-  .bar nav a { white-space: nowrap; flex-shrink: 0; }
+  .bar { padding: 12px 16px; font-size: 15px; gap: 10px; align-items: center; }
+  .bar .name { margin: 0; padding: 10px 14px; border-radius: 12px; white-space: nowrap; flex-shrink: 0; }
+  .menu-btn { display: inline-flex; }
+  .bar.moved .name, .bar.moved .menu-btn, .bar.open .name, .bar.open .menu-btn { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(16, 20, 80, .18), 0 10px 26px rgba(16, 20, 80, .16); }
+  .bar.open { color: var(--ink); }
+  .bar nav { position: fixed; top: 68px; left: 16px; right: 16px; margin: 0; padding: 10px; display: grid; gap: 4px; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(16, 20, 80, .16), 0 18px 40px rgba(16, 20, 80, .2); opacity: 0; transform: translateY(-10px) scale(.98); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+  .bar.open nav { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+  .bar nav a { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 10px; font-size: 17px; font-weight: 600; text-decoration: none; min-height: 48px; transition: background .15s; }
+  .bar nav a:hover, .bar nav a:active { background: #F0F2FA; text-decoration: none; }
+  .bar nav a[aria-current] { background: #ECEFFE; color: var(--blue); text-decoration: none; }
   .hero { height: auto; min-height: 100svh; padding-bottom: 96px; }
   .hero h1 { position: relative; inset: auto; display: block; padding: 66px var(--edge) 0; font-size: 31vw; height: calc(66px + 132vw); }
   .hero h1 .paint:last-child { position: absolute; right: var(--edge); bottom: 0; }
