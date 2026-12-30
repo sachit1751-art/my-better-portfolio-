@@ -136,11 +136,49 @@
   </section>
 
   <section id="hello" class="hello" data-ink="light">
-    <h2 aria-label="Say hello"><span class="paint">SAY</span><span class="paint">HELLO</span></h2>
-    <div class="hello-foot">
-      <p class="lead wash">Open to collaborating on full-stack web, Android, AI integrations, and developer tooling.</p>
-      <p class="acts wash"><a class="button sunny" data-href="email">Email sachit1751@gmail.com</a><a class="link" data-href="github">GitHub</a><a class="link" data-href="linkedin">LinkedIn</a></p>
+    <div class="hello-grid">
+      <div class="hello-left">
+        <h2 aria-label="Say hello"><span class="paint">SAY</span><span class="paint">HELLO</span></h2>
+        <div class="hello-intro wash">
+          <p class="lead">Got a project idea, question, or something fun to build? Reach out anytime.</p>
+          <ul class="chips" aria-label="Topics">
+            <li>Web apps</li>
+            <li>Android / Kotlin</li>
+            <li>AI &amp; MCP tools</li>
+          </ul>
+          <div class="hello-email-row">
+            <a class="button sunny" data-href="email">Email me</a>
+            <button type="button" class="copy-btn" id="copy-email" data-email="sachit1751@gmail.com">Copy sachit1751@gmail.com</button>
+          </div>
+          <div class="hello-links" aria-label="Elsewhere">
+            <a data-href="github"><b>GitHub</b><span>@sachit1751-art</span><span class="arrow" aria-hidden="true">↗</span></a>
+            <a data-href="linkedin"><b>LinkedIn</b><span>in/sachit1751</span><span class="arrow" aria-hidden="true">↗</span></a>
+            <a data-href="portfolio3d"><b>3D Portfolio</b><span>sachin-portfoli.vercel.app</span><span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <form class="hello-card wash" id="contact-form">
+        <h3>Send a quick note</h3>
+        <p class="card-sub">Opens your mail app with everything filled in.</p>
+        <label>
+          <span>Your name</span>
+          <input type="text" id="cf-name" name="name" placeholder="Name" autocomplete="name" required>
+        </label>
+        <label>
+          <span>Message</span>
+          <textarea id="cf-msg" name="message" rows="4" placeholder="What are you building or looking for?" required></textarea>
+        </label>
+        <button type="submit" class="button sunny">Open in email →</button>
+      </form>
     </div>
+
+    <footer class="hello-bar wash">
+      <span>Sachit · 2026</span>
+      <span id="ist-clock">India · IST</span>
+      <a href="llms.txt">llms.txt</a>
+      <a href="#home" class="to-top">Back to top ↑</a>
+    </footer>
   </section>
 </main>
 

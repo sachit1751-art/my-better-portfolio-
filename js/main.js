@@ -224,9 +224,36 @@ const sound = () => { const on = Sound.toggle(); $('#sound').textContent = on ? 
 const showAll = () => { tour = false; Crew.tasks.forEach(t => Crew.instant(t)); count(); };
 $('#pause').onclick = pause; $('#speed').onclick = speed; $('#sound').onclick = sound; $('#again').onclick = again; $('#skip-all').onclick = showAll;
 addEventListener('keydown', e => {
-  if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input')) return; const k = e.key.toLowerCase();
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input, textarea')) return; const k = e.key.toLowerCase();
   if (k === ' ' && e.target === document.body) { e.preventDefault(); pause(); } else if (k === 's') speed(); else if (k === 'm') sound(); else if (k === 'r') again(); else if (k === 'h') document.body.classList.toggle('clean'); else if (k === 't') tour = !tour; else if (k === 'f') document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen();
 });
+/* ---- contact helpers -------------------------------------------------- */
+const copyBtn = $('#copy-email');
+if (copyBtn) copyBtn.addEventListener('click', () => {
+  const email = copyBtn.dataset.email, label = `Copy ${email}`;
+  navigator.clipboard?.writeText(email).then(() => {
+    copyBtn.textContent = 'Copied!';
+    setTimeout(() => copyBtn.textContent = label, 1800);
+  }).catch(() => { copyBtn.textContent = email; });
+});
+const cForm = $('#contact-form');
+if (cForm) cForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#cf-name').value.trim(), msg = $('#cf-msg').value.trim();
+  const subj = encodeURIComponent(`Hello from ${name || 'your portfolio'}`);
+  const body = encodeURIComponent(`${msg}\n\n— ${name}`);
+  location.href = `${SITE.email}?subject=${subj}&body=${body}`;
+});
+const clockEl = $('#ist-clock');
+if (clockEl) {
+  const tick = () => {
+    try {
+      const t = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true }).format(new Date());
+      clockEl.textContent = `India · ${t} IST`;
+    } catch {}
+  };
+  tick(); setInterval(tick, 30000);
+}
 for (const n of ['wheel', 'touchstart', 'pointerdown']) addEventListener(n, () => tour = false, { passive: true });
 addEventListener('pointermove', e => { Paint.lamp.tx = e.clientX / innerWidth; Paint.lamp.ty = e.clientY / innerHeight * .8 - .1; }, { passive: true });
 
