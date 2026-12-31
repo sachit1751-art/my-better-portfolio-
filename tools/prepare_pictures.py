@@ -88,22 +88,23 @@ def portrait(name, crop, width, radius):
 out, total = {}, 0
 
 
-def add(key, paint, line):
+def add(key, paint, line, qp=68, ql=50):
     global total
     e = {"w": line.shape[1], "h": line.shape[0]}
     if paint is not None:
-        e["paint"], n = url(Image.fromarray(paint)); total += n
-    e["pencil"], n = url(Image.fromarray(line), 70); total += n
+        e["paint"], n = url(Image.fromarray(paint), qp); total += n
+    e["pencil"], n = url(Image.fromarray(line), ql); total += n
     out[key] = e
 
 
-p, l = portrait("portrait-hero.webp", (0, 0, 1200, 1102), 1200, 5)
-add("portrait", p, l)
-_, l = portrait("portrait-front.webp", (0, 0, 1200, 1260), 1000, 4)
-add("front", None, l)
+p, l = portrait("portrait-hero.webp", (0, 0, 1200, 1102), 1000, 4)
+add("portrait", p, l, qp=76, ql=52)
+_, l = portrait("portrait-front.webp", (0, 0, 1200, 1260), 900, 4)
+add("front", None, l, ql=52)
 for n in ["audify", "sky-roms", "pk-road", "termux-ultimate", "zns-nexus", "3d-portfolio"]:
-    im = np.asarray(Image.open(MEDIA / f"{n}.jpg").convert("RGB").resize((1120, 700), Image.LANCZOS))
-    add(n, oil(im, 2), pencil(im, sigma=1.0, tone=.12))
+    im = np.asarray(Image.open(MEDIA / f"{n}.jpg").convert("RGB").resize((896, 560), Image.LANCZOS))
+    clean = cv2.bilateralFilter(im, 7, 28, 7)
+    add(n, oil(clean, 2), pencil(clean, sigma=1.0, tone=.10), qp=66, ql=46)
 
 (ROOT / "js/pictures.js").write_text("/* Made by tools/prepare_pictures.py. Don't edit by hand. */\nwindow.PICTURES = " + json.dumps(out) + ";\n")
 print(f"{len(out)} pictures, {total / 1024:.0f} KB before base64")

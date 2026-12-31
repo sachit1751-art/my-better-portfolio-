@@ -71,14 +71,26 @@ h2 .paint + .paint { margin-top: -.04em; }
 .shot { position: relative; aspect-ratio: 16 / 10; }
 .shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 100% 0 0); transition: clip-path .55s cubic-bezier(.7, 0, .2, 1); border-radius: 2px; }
 .piece.playing video { clip-path: inset(0 0 0 0); }
-.cap { padding: 14px 6px 6px; min-height: 104px; } .cap div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.cap h3 { font-size: clamp(20px, 1.7vw, 26px); line-height: 1.2; letter-spacing: -.015em; font-weight: 700; } .cap span { font-weight: 600; color: var(--blue); white-space: nowrap; }
-.cap p { margin-top: 4px; color: var(--soft); font-size: 16.5px; line-height: 1.42; max-width: 52ch; }
-.piece:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.shot-link { display: block; text-decoration: none; }
+.cap { padding: 14px 6px 6px; min-height: 120px; } .cap > div:first-child { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.cap h3 { font-size: clamp(20px, 1.7vw, 26px); line-height: 1.2; letter-spacing: -.015em; font-weight: 700; }
+.cap h3 a { text-decoration: none; } .cap h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.cap .tag { font-weight: 600; color: var(--blue); white-space: nowrap; font-size: 14.5px; }
+.cap p { margin-top: 6px; color: var(--soft); font-size: 16px; line-height: 1.44; max-width: 52ch; }
+.piece-links, .app-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; font-size: 14.5px; font-weight: 600; }
+.piece-links a { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.piece-links a:hover, .app-links a:hover { text-decoration-thickness: 3px; }
+.app-links a { color: #fff; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.priv { font-size: 13px; font-weight: 600; color: var(--soft); padding: 2px 8px; border-radius: 6px; background: rgba(21, 22, 31, .07); }
+.app-links .priv { color: rgba(255, 255, 255, .82); background: rgba(255, 255, 255, .14); }
 .apps { margin-top: clamp(64px, 8vw, 130px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 34px; }
 .apps h3 { font-size: clamp(26px, 2.5vw, 38px); line-height: 1.14; letter-spacing: -.02em; font-weight: 600; text-wrap: balance; }
 .apps ul { display: grid; grid-template-columns: 1fr 1fr; gap: 30px clamp(24px, 3.4vw, 56px); }
-.apps a { display: block; text-decoration: none; } .apps b { display: block; font-size: 21px; letter-spacing: -.01em; } .apps a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.apps li b { display: block; font-size: 21px; letter-spacing: -.01em; } .apps li p { margin-top: 4px; color: rgba(255, 255, 255, .86); font-size: 16px; line-height: 1.44; }
+.skills-row { margin-top: clamp(16px, 2.5vw, 32px); padding: 22px 24px; border-radius: 14px; background: rgba(21, 22, 31, .045); border: 1px solid rgba(21, 22, 31, .08); display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px 36px; }
+.skills-row b { display: block; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--blue); margin-bottom: 6px; }
+.skills-row p { font-size: 15.5px; line-height: 1.55; color: var(--ink); }
+.play-acts button:disabled { opacity: .4; cursor: default; text-decoration: none; }
 
 /* story: one long stroke folded back and forth */
 .story { padding: 15svh var(--edge) 0; --row: clamp(228px, 19vw, 290px); --band: clamp(74px, 8.4vw, 126px); }
@@ -149,7 +161,7 @@ h2 .paint + .paint { margin-top: -.04em; }
   .sun { top: calc(66px + 70vw); width: 88vw; }
   .portrait { top: calc(66px + 33vw); width: 80vw; transform: translateX(-50%); }
   .hero-left, .hero-right { position: relative; inset: auto; width: auto; margin: 22px var(--edge) 0; } .hero-left { gap: 18px; } .hero-right { margin-top: 30px; font-size: 17px; }
-  .work-top, .apps, .apps ul, .play, .hello-grid { grid-template-columns: 1fr; } h2 { font-size: 13.4vw; } .hello h2 { font-size: 17vw; } .play h2 { font-size: 19vw; }
+  .work-top, .apps, .apps ul, .play, .hello-grid, .skills-row { grid-template-columns: 1fr; } h2 { font-size: 13.4vw; } .hello h2 { font-size: 17vw; } .play h2 { font-size: 19vw; }
   .hello { padding-bottom: 84px; }
   .hello-bar { padding-right: 20px; }
   .hello-links a { grid-template-columns: auto 1fr auto; }

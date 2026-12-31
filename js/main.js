@@ -8,10 +8,29 @@ const qs = new URLSearchParams(location.search), esc = s => s.replace(/&/g, '&am
 
 /* ---- words ---------------------------------------------------------- */
 $$('[data-href]').forEach(a => { a.href = SITE[a.dataset.href]; a.target = '_blank'; a.rel = 'noopener'; });
-$('.wall').innerHTML = WORK.map(w => `<a class="piece" href="${w.url}" target="_blank" rel="noopener" data-id="${w.id}"><div class="shot">${w.video ? `<video muted loop playsinline preload="none" src="media/${w.id}.mp4" aria-hidden="true"></video>` : ''}</div>
-  <div class="cap wash"><div><h3>${esc(w.title)}</h3>${w.note ? `<span>${esc(w.note)}</span>` : ''}</div><p>${esc(w.text)}</p></div></a>`).join('');
-$('.apps ul').innerHTML = APPS.map(a => `<li class="wash"><a href="${a.url}" target="_blank" rel="noopener"><b>${esc(a.title)}</b>${esc(a.text)}</a></li>`).join('');
+$('.wall').innerHTML = WORK.map(w => {
+  const primary = w.url || w.repo || '';
+  const openTag = primary ? `<a class="shot-link" href="${primary}" target="_blank" rel="noopener" aria-label="${esc(w.title)}">` : `<div class="shot-link">`;
+  const closeTag = primary ? `</a>` : `</div>`;
+  const links = [];
+  if (w.url) links.push(`<a href="${w.url}" target="_blank" rel="noopener">Live ↗</a>`);
+  if (w.repo) links.push(`<a href="${w.repo}" target="_blank" rel="noopener">GitHub</a>`);
+  if (w.private) links.push(`<span class="priv">Private repo</span>`);
+  return `<article class="piece" data-id="${w.id}">${openTag}<div class="shot">${w.video ? `<video muted loop playsinline preload="none" src="media/${w.id}.mp4" aria-hidden="true"></video>` : ''}</div>${closeTag}
+  <div class="cap wash"><div><h3>${primary ? `<a href="${primary}" target="_blank" rel="noopener">${esc(w.title)}</a>` : esc(w.title)}</h3>${w.note ? `<span class="tag">${esc(w.note)}</span>` : ''}</div><p>${esc(w.text)}</p>${links.length ? `<div class="piece-links">${links.join('')}</div>` : ''}</div></article>`;
+}).join('');
+$('.apps ul').innerHTML = APPS.map(a => {
+  const links = [];
+  if (a.url) links.push(`<a href="${a.url}" target="_blank" rel="noopener">${a.repo ? 'Live ↗' : 'View ↗'}</a>`);
+  if (a.repo) links.push(`<a href="${a.repo}" target="_blank" rel="noopener">GitHub</a>`);
+  if (a.private) links.push(`<span class="priv">Private repo</span>`);
+  return `<li class="wash"><b>${esc(a.title)}</b><p>${esc(a.text)}</p>${links.length ? `<div class="app-links">${links.join('')}</div>` : ''}</li>`;
+}).join('');
 $('.story ol').innerHTML = STORY.map(s => `<li><div class="year wash">${esc(s.year)}</div><div class="tale wash"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></li>`).join('');
+const skillsEl = $('.skills-row');
+if (skillsEl && window.SKILLS) {
+  skillsEl.innerHTML = `<div><b>Used in projects</b><p>${SKILLS.shipped.map(esc).join(' · ')}</p></div><div><b>Currently exploring</b><p>${SKILLS.exploring.map(esc).join(' · ')}</p></div>`;
+}
 const TUBES = [['Blue', C.blue, C.blueLight, C.blueDeep], ['Yellow', C.yellow, C.yellowLight, C.orange], ['Red', C.red, C.redLight, C.redDeep], ['Green', C.green, '#2FB98A', '#064A37'], ['Rose', C.rose, '#FF6E9C', '#8F1540'], ['Brown', '#8A4B2A', '#B9723F', '#4F2713'], ['Black', '#191A24', '#363848', '#08080C'], ['White', '#FBFBF7', '#FFFFFF', '#E4E7F2']];
 $('.tubes').innerHTML = TUBES.map(([n], i) => `<button type="button" aria-label="${n}" aria-pressed="${i === 0}"></button>`).join('');
 
@@ -134,6 +153,7 @@ function story() {
   const L = make().len, per = rows.map((r, i) => i === rows.length - 1 ? 1 : ((r.y - rows[0].y) / gap * (w - 2 * far + R * 1.6) + w - far * .5) / L); let prev = [];
   const cols = [C.blue, C.green, C.red, C.rose, C.violet];
   rows.forEach((r, i) => { const t = job(pg, `story-band${i}`, i ? rows[i - 1].y : r.y, r.y + H, { order: 0, needs: prev, x: i % 2 ? pg.w : 0, steps: [S.part(pg, make, Math.min(1, per[i]), 2300, cols[i], H * 1.02)] }); prev = [t]; const li = $$('li', el)[i]; washes(pg, $$('.wash', li), i ? cols[i] : C.blue, { tag: 'y' + i, order: 1, needs: [t] }); });
+  if ($('.skills-row', el)) washes(pg, [$('.skills-row', el)], C.blue, { tag: 'skills', order: 1, needs: prev });
 }
 let easel;
 function play() {
@@ -177,20 +197,27 @@ function again() {
 
 /* ---- your turn ------------------------------------------------------- */
 const mine = new Crew.Agent('brush'); Object.assign(mine, { kind: 'flat', handle: '#B3201A', tip: '#17161A', on: false, z: 26 });
-let tube = 0, live = null, trail = [];
+let tube = 0, live = null, trail = [], curStroke = null; const userStrokes = [];
+const undoBtn = $('#undo'), syncUndo = () => { if (undoBtn) undoBtn.disabled = userStrokes.length === 0; };
 $$('.tubes button').forEach((b, i) => b.addEventListener('click', () => { tube = i; $$('.tubes button').forEach((x, j) => x.setAttribute('aria-pressed', j === i)); }));
 const box = $('.easel'), local = e => [e.pageX - easel.pg.x, e.pageY - easel.pg.y], brushW = () => +$('#size').value * Math.min(1, innerWidth / 900 + .3);
 box.addEventListener('pointerenter', e => { mine.on = true; mine.x = e.pageX; mine.y = e.pageY; });
 box.addEventListener('pointerleave', () => { if (!live) mine.on = false; });
 box.addEventListener('pointerdown', e => {
   if (!easel || !easel.sketch.every(t => t.done)) return; box.setPointerCapture(e.pointerId); mine.on = true; trail = [local(e)]; mine.tx = e.pageX; mine.ty = e.pageY;
-  live = new Paint.Stroke(easel.pg, [trail[0], [trail[0][0] + .5, trail[0][1]]], { width: brushW(), c: TUBES[tube].slice(1), body: 1.35, dry: 0, rag: .16, clip: easel.rect, live: true });
+  const width = brushW(), colors = TUBES[tube].slice(1);
+  curStroke = { width, c: colors, pts: trail };
+  live = new Paint.Stroke(easel.pg, [trail[0], [trail[0][0] + .5, trail[0][1]]], { width, c: colors, body: 1.35, dry: 0, rag: .16, clip: easel.rect, live: true });
 });
 box.addEventListener('pointermove', e => {
   mine.tx = e.pageX; mine.ty = e.pageY; if (!live) return;
   for (const q of e.getCoalescedEvents ? e.getCoalescedEvents() : [e]) { const p = local(q), l = trail[trail.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) > 5) trail.push([l[0] + (p[0] - l[0]) * .75, l[1] + (p[1] - l[1]) * .75]); }
 });
-const lift = e => { live = null; if (e.pointerType === 'touch') mine.on = false; }; box.addEventListener('pointerup', lift); box.addEventListener('pointercancel', lift);
+const lift = e => {
+  if (curStroke) { curStroke.pts = trail.slice(); userStrokes.push(curStroke); curStroke = null; syncUndo(); }
+  live = null; if (e.pointerType === 'touch') mine.on = false;
+};
+box.addEventListener('pointerup', lift); box.addEventListener('pointercancel', lift);
 function minePaint(dt) {
   if (!mine.on) return; const px = mine.x, py = mine.y, k = 1 - Math.exp(-dt * 26);
   if (live && trail.length > 2) { const u = live.u; live.setPath(trail.length > 3 ? Paint.curve(trail) : trail); live.u = Math.min(u, live.len); live.paintTo(live.len - live.o.width * .12); }
@@ -200,7 +227,19 @@ function minePaint(dt) {
   if (v > 60) { const r = Math.atan2(mine.vy, mine.vx), d = ((r - mine.roll) % Math.PI + Math.PI * 1.5) % Math.PI - Math.PI / 2; mine.roll += d * .25; }
   if (live) Crew.state.press += Math.min(2, v / 400);
 }
+if (undoBtn) undoBtn.addEventListener('click', () => {
+  if (!easel || !userStrokes.length) return;
+  userStrokes.pop(); syncUndo();
+  for (const t of Crew.tasks) if (/^easel-(prime|pencil)/.test(t.key)) { t.done = false; t.busy = false; t.steps.forEach(s => s.live = null); Crew.agents.forEach(a => a.task === t && a.drop()); Crew.instant(t); }
+  for (const s of userStrokes) {
+    const pts = s.pts.length > 3 ? Paint.curve(s.pts) : (s.pts.length > 1 ? s.pts : [s.pts[0], [s.pts[0][0] + .5, s.pts[0][1]]]);
+    const st = new Paint.Stroke(easel.pg, pts, { width: s.width, c: s.c, body: 1.35, dry: 0, rag: .16, clip: easel.rect, live: true });
+    st.paintTo(st.len);
+  }
+  count();
+});
 $('#wipe').addEventListener('click', () => {
+  userStrokes.length = 0; syncUndo();
   for (const t of Crew.tasks) if (/^easel-(prime|pencil)/.test(t.key)) { t.done = false; t.busy = false; t.steps.forEach(s => s.live = null); Crew.agents.forEach(a => a.task === t && a.drop()); finished.delete(t.key); } count();
 });
 $('#save').addEventListener('click', () => {
